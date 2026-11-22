@@ -23,7 +23,7 @@ Users can upload PDF documents, ask questions in natural language, generate summ
 
 ## How It Works — RAG Architecture
 
-The application follows a Retrieval-Augmented Generation workflow.
+The application follows a Retrieval-Augmented Generation workflow:
 
 1. **PDF Ingestion:** The user uploads a PDF document.
 2. **Text Extraction:** Text is extracted from the uploaded document.
@@ -35,24 +35,34 @@ The application follows a Retrieval-Augmented Generation workflow.
 
 ## Technology Stack
 
-- **AI Model/API:** Google Gemini (`@google/genai`)
-- **Frontend:** React 19
-- **Backend:** Node.js and Express 4
-- **Programming Languages:** JavaScript and TypeScript
-- **Build Tool:** Vite 8
-- **PDF Processing:** `pdf-parse` and `pdf-lib`
-- **Styling:** Tailwind CSS
-- **Icons:** Lucide React
-- **Animations:** Motion
-- **AI Architecture:** Retrieval-Augmented Generation (RAG)
-- **Version Control:** Git and GitHub
+| Component | Technology |
+|---|---|
+| AI Model/API | Google Gemini (`@google/genai`) |
+| Frontend | React 19 |
+| Backend | Node.js and Express 4 |
+| Programming Languages | JavaScript and TypeScript |
+| Build Tool | Vite 8 |
+| PDF Processing | pdf-parse and pdf-lib |
+| Styling | Tailwind CSS |
+| Icons | Lucide React |
+| Animations | Motion |
+| AI Architecture | Retrieval-Augmented Generation (RAG) |
+| Version Control | Git and GitHub |
 
 ## Project Structure
 
 ```text
 smart-pdf-ai-assistant/
+├── screenshots/
+│   └── screenshots/
+│       ├── README.md
+│       ├── pdf-upload-processing.png
+│       ├── document-summary.png
+│       ├── qa-page-citation.png
+│       └── retrieved-sources.png
 ├── server/
 ├── src/
+├── tests/
 ├── .env.example
 ├── .gitignore
 ├── README.md
@@ -71,41 +81,68 @@ smart-pdf-ai-assistant/
 
 ### Installation
 
-1. **Clone the repository:**
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/abhilipsad580-prog/smart-pdf-ai-assistant---rag-document-intelligence.git
 ```
 
-2. **Open the project directory:**
+**2. Open the project directory**
 
 ```bash
 cd smart-pdf-ai-assistant---rag-document-intelligence
 ```
 
-3. **Install dependencies:**
+**3. Install dependencies**
 
 ```bash
 npm install
 ```
 
-4. **Create a `.env.local` file** in the project root and add your Gemini API key:
+**4. Configure the API key**
+
+Create a `.env.local` file in the project root and add your Gemini API key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-5. **Start the application:**
+**5. Start the application**
 
 ```bash
 npm run dev
 ```
 
-6. **Open the application** in your browser:
+**6. Open the application**
 
 ```text
 http://localhost:3000
 ```
+
+The application will be available locally in your browser.
+
+## Screenshots and Demo
+
+The following screenshots demonstrate the main capabilities of the Smart PDF AI Assistant.
+
+### 1. PDF Upload and Processing
+
+![PDF Upload and Processing](screenshots/screenshots/pdf-upload-processing.png)
+
+### 2. Document Summary
+
+![Document Summary](screenshots/screenshots/document-summary.png)
+
+### 3. Question Answering with Page Citations
+
+![Question Answering with Page Citations](screenshots/screenshots/qa-page-citation.png)
+
+### 4. Retrieved Source Passages
+
+![Retrieved Sources](screenshots/screenshots/retrieved-sources.png)
+
+**Demonstration Video:** To be added.
+
 ## Testing and Validation
 
 The following checks have been performed during development:
@@ -115,16 +152,12 @@ The following checks have been performed during development:
 | PDF upload | Successful |
 | PDF text processing | Successful |
 | Document chunking and vectorization | Successful |
-| Question answering with page citations | Tested in the AI Studio preview |
-| Document summarization | Tested in the AI Studio preview |
-| Unsupported question handling | Tested in the AI Studio preview |
+| Question answering with page citations | Tested in AI Studio preview |
+| Document summarization | Tested in AI Studio preview |
+| Unsupported question handling | Tested in AI Studio preview |
 | Local summary generation | Encountered a temporary Gemini 503 high-demand error |
 
 Further testing is required to confirm consistent performance across different PDFs and local AI requests.
-
-## Screenshots and Demo
-
-Screenshots and a demonstration video will be added here.
 
 ## Known Limitations
 
@@ -153,7 +186,8 @@ Screenshots and a demonstration video will be added here.
 
 Developed as an AI portfolio project to explore Generative AI, document intelligence, embeddings, and Retrieval-Augmented Generation.
 
-**Project:** Smart PDF AI Assistant — RAG-Based Document Intelligence  
+**Project:** Smart PDF AI Assistant — RAG-Based Document Intelligence
 
 **GitHub Repository:**  
 https://github.com/abhilipsad580-prog/smart-pdf-ai-assistant---rag-document-intelligence
+
