@@ -167,3 +167,24 @@ A demo walkthrough outline is maintained in [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md), 
 ## Repository
 
 [GitHub repository](https://github.com/abhilipsad580-prog/smart-pdf-ai-assistant---rag-document-intelligence)
+
+## Screenshots
+
+The following screenshots demonstrate the main application workflows.
+
+### 1. PDF Upload and Processing
+
+![PDF Upload and Processing](screenshots/screenshots/pdf-upload-processing.png)
+
+### 2. Document Summary
+
+![Document Summary](screenshots/screenshots/document-summary.png)
+
+### 3. Question Answering with Page Citations
+
+![Question Answering with Page Citations](screenshots/screenshots/qa-page-citation.png)
+
+### 4. Retrieved Source Passages
+
+![Retrieved Sources](screenshots/screenshots/retrieved-sources.png)
+
