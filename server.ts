@@ -16,7 +16,7 @@ import { sessionStore } from './server/sessionStore.js';
 import type { UploadedDocument } from './server/types.js';
 import { sanitizeError } from './server/security.js';
 
-dotenv.config({ path: '.env.local' });
+dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -211,7 +211,8 @@ app.get('/api/documents/list', (req, res) => {
       totalChunks,
     });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    const safeError = sanitizeError(error, 'Failed to retrieve documents.');
+    res.status(500).json({ error: safeError });
   }
 });
 
@@ -226,8 +227,9 @@ app.delete('/api/documents/:id', (req, res) => {
     const removed = sessionStore.removeDocument(sessionId, docId);
     res.json({ success: removed });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
+  const safeError = sanitizeError(error, 'Failed to remove document.');
+  res.status(500).json({ error: safeError });
+}
 });
 
 /**
@@ -337,7 +339,8 @@ app.get('/api/chat/history', (req, res) => {
     const history = sessionStore.getChatHistory(sessionId);
     res.json({ history });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    const safeError = sanitizeError(error, 'Failed to retrieve chat history.');
+    res.status(500).json({ error: safeError });
   }
 });
 
@@ -351,7 +354,8 @@ app.post('/api/session/reset', (req, res) => {
     sessionStore.clearSession(sessionId);
     res.json({ success: true, message: 'Session reset successfully.' });
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    const safeError = sanitizeError(error, 'Failed to reset session.');
+    res.status(500).json({ error: safeError });
   }
 });
 

@@ -9,7 +9,7 @@ import type {
   SourceCitation,
 } from './types.js';
 
-dotenv.config({ path: '.env.local' });
+dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY || '';
 
@@ -146,7 +146,7 @@ export async function getEmbedding(text: string): Promise<number[]> {
 
   try {
     const response = await ai.models.embedContent({
-      model: 'gemini-embedding-2',
+      model: 'gemini-embedding-2-preview',
       contents: text.slice(0, 3000),
     });
 
