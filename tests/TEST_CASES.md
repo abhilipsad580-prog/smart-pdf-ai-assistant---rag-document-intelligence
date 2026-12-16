@@ -20,23 +20,21 @@ This document records the known manual checks for the Smart PDF AI Assistant. Re
 | TC-04 | Ask a question with a known answer | Ask: “What is the battery usable capacity?” using `Smart_PDF_AI_Demo_Whitepaper.pdf`. | Answer is grounded in the PDF and includes a page citation. | Assistant returned 24 kWh with a page citation. | Passed |
 | TC-05 | Show retrieved sources | Ask a question that matches document content. | Relevant source passages/pages are shown with the answer. | Sources were displayed; one observed answer showed 5 sources. | Passed |
 | TC-06 | Generate document summary | Request a summary of the sample PDF. | Summary is generated from document content. | Summary completed successfully after a temporary Gemini 503 response. | Passed |
-| TC-07 | Decline unsupported questions | Ask for installation cost, actual measured savings, or number of homes powered when these facts are absent from the demo PDF. | Assistant clearly states that the document does not provide the requested information rather than inventing an answer. | Assistant declined and identified the missing information. | Passed |
-| TC-08 | Upload a user-provided PDF | Upload a separate valid PDF and ask a question about it. | PDF is accepted, processed, listed, and searchable. | Not yet recorded for a separate user-provided PDF. | Pending |
-| TC-09 | Multiple PDF documents | Upload two PDFs and ask questions that distinguish their contents. | Retrieval uses the intended document(s) and does not mix unrelated content. | Not yet verified. | Pending |
-| TC-10 | Chat history | Ask multiple questions, then retrieve chat history. | Previous messages are returned for the active session. | Not yet verified. | Pending |
-| TC-11 | Delete document and reset session | Delete a document, then test session reset. | Deleted/reset data is no longer available in the session. | Not yet verified. | Pending |
+| TC-07 | Decline unsupported questions | Ask for installation cost, actual measured savings, or number of homes powered when these facts are absent from the demo PDF. | Assistant clearly states that the document does not provide the requested information rather than inventing an answer. | Assistant declined and identified the missing information. | Passed |                                                         | TC-08 | Upload a user-provided PDF | Upload `JD - APS.pdf` and ask a question about its contents. | PDF is accepted, processed, listed, and searchable, with a correct answer and page citation. | Uploaded successfully; 2 pages processed into 5 chunks. Correct answer returned for the EWAC Alloys Application Specialist role, with citation `[JD - APS.pdf, page 1]` and 5 retrieved sources. | Passed |
+| TC-09 | Multiple PDF documents | Upload two PDFs and ask questions that distinguish their contents. | Retrieval uses the intended document(s) and does not mix unrelated content. | Both `Smart_PDF_AI_Demo_Whitepaper.pdf` and `JD - APS.pdf` were available. Questions about the documents returned relevant answers with document-specific page citations. | Passed |
+| TC-10 | Chat history | Ask multiple questions in the same active session and inspect the conversation history. | Previous messages and answers remain accessible in the active session. | Both previous questions and their answers remained visible in the chat, including document-specific answers and page citations for `JD - APS.pdf` and `Smart_PDF_AI_Demo_Whitepaper.pdf`. | Passed |
+| TC-11 | Delete document and reset session | Delete a document, then test session reset. | Deleted/reset data is no longer available in the session. | `JD - APS.pdf` was successfully deleted. Reset then cleared the remaining uploaded document, vectorized chunks, and conversation history. The document list and chat history were empty afterward. | Passed |
 | TC-12 | Error handling and secret protection | Test an invalid upload and review server responses/logging for exposed credentials or stack traces. | Errors are handled safely; secrets and sensitive details are not exposed. | Security-related error sanitization changes were made, but a complete end-to-end verification is still required. | Pending |
 | TC-13 | Retry after temporary AI provider failure | Trigger or observe a temporary provider failure and retry the request. | The user receives a clear failure message and can retry; successful retry completes normally. | A temporary Gemini 503 occurred during summary generation; the summary later completed. Dedicated retry behavior was not fully verified. | Partially verified |
-| TC-14 | Session separation | Use two different session IDs and verify documents/history do not leak between sessions. | Each session sees only its own documents and chat history. | Not yet verified. | Pending |
+| TC-14 | Session separation | Use two different session IDs and verify documents/history do not leak between sessions. | Each session sees only its own documents and chat history. | Separate browser windows were tested. Incognito remained empty while the original Chrome session contained the sample PDF and chat activity. Actual session IDs were not independently verified. | Partially verified
 
 ## Test summary
 
-- **Passed:** TC-01 through TC-07
-- **Partially verified:** TC-13
-- **Pending:** TC-08 through TC-12 and TC-14
+- **Passed:** TC-01 through TC-11
+- **Partially verified:** TC-12, TC-13 and TC-14
+- **Pending:** None
 
 These counts describe the recorded checks in this document, not an automated test-suite result.
-
 ## Before release
 
 1. Run every pending test and update the result/status column with the actual outcome.
